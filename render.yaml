@@ -18,4 +18,10 @@ databases:
   - name: poker-chip-db
     region: singapore
     plan: free
-    ipAllowList: []
+    ipAllowList:
+      - source: 216.24.60.108/32
+        description: Render MCP temporary report access
+      - source: 216.24.60.109/32
+        description: Render MCP temporary report access
+      - source: 216.24.60.110/32
+        description: Render MCP temporary report access
