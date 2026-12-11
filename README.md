@@ -53,3 +53,7 @@ Database: `game_sessions` chứa snapshot trạng thái; `game_events` chứa s�
 ## Chia sẻ báo cáo kết quả (v1.2)
 
 Sau khi host kết thúc phiên, mọi player có thể xem báo cáo chính thức đã kiểm tra tổng chip và P/L. Dùng nút Chia sẻ (Zalo…) trên điện thoại nếu thiết bị hỗ trợ Web Share, chọn Zalo và nhóm cần gửi; hoặc Copy kết quả và dán thủ công. Có thể tải .txt và xuất lịch sử JSON. Không tự gửi tin nhắn vào nhóm, không lưu link mời nhóm trong repository. Báo cáo chỉ dùng chip ảo.
+
+## Báo cáo Word (v1.3)
+
+Sau khi host chốt phiên, chọn **Tải DOCX** để tải báo cáo Word gồm mã phòng, thời điểm kết thúc, số ván, số pack, chip cấp, chip cuối và P/L của từng player, cùng tổng chip. Endpoint xác thực thành viên phòng và chỉ xuất phiên đã chốt, cân bằng chip. Đính kèm file vào Zalo thủ công.
