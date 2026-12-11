@@ -61,3 +61,7 @@ Sau khi host chốt phiên, chọn **Tải DOCX** để tải báo cáo Word g�
 ## Tự động mở ván và vị trí bàn (v1.4)
 
 Sau khi chia pot hoặc chỉ còn một người chưa Fold, server đếm 20 giây rồi mở ván tiếp theo nếu còn ít nhất hai player có chip. Host có thể tạm dừng, mở ngay, cấp pack (gia hạn countdown) hoặc kết thúc phiên. Dealer, SB và BB được đánh dấu trên bảng và từng player; xoay theo ghế đủ chip. Heads-up: Dealer đồng thời là SB. Lịch mở ván được lưu trong snapshot; server xử lý, không phụ thuộc việc host mở tab. Chỉ hỗ trợ một instance, chưa hỗ trợ dead-button tournament rules.
+
+## Mobile UX và xuất lịch sử (v1.5)
+
+Dealer, SB, BB hiển thị thành ba ô lớn. Diễn biến bàn nằm trong vùng riêng không đè nút cược. Nút cược giữ vị trí, vô hiệu hóa khi không đến lượt hoặc đang gửi; thao tác chạm bị hủy nếu revision đã đổi. Tải JSON sử dụng POST form + Content-Disposition attachment (token ở body, không nằm trong URL), có Xem / copy JSON dự phòng nếu trình duyệt trong ứng dụng chặn tải file. Dữ liệu lịch sử vẫn lấy từ database và không chứa session key. `npm test` có regression test `mobile-flow.test.js`.
