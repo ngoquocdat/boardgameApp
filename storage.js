@@ -5,7 +5,7 @@ const schema=[
   'CREATE TABLE IF NOT EXISTS game_sessions (code TEXT PRIMARY KEY, state TEXT NOT NULL, updated_at BIGINT NOT NULL)',
   'CREATE TABLE IF NOT EXISTS game_events (room_code TEXT NOT NULL, event_id INTEGER NOT NULL, payload TEXT NOT NULL, PRIMARY KEY (room_code,event_id))'
 ];
-async function openStorage({url=process.env.DATABASE_URL,file=process.env.SQLITE_PATH||'data/poker.sqlite'}={}){
+async function openStorage({url=process.env.DATABASE_URL,file=process.env.SQLITE_PATH||'data/poker.sqlite',requireDatabase=process.env.REQUIRE_DATABASE==='true'}={}){
   if(url){
     const {Pool}=require('pg');
     const pool=new Pool({connectionString:url,max:4});
@@ -17,7 +17,7 @@ async function openStorage({url=process.env.DATABASE_URL,file=process.env.SQLITE
       close(){return pool.end()}
     }
   }
-  if(process.env.REQUIRE_DATABASE==='true')throw Error('DATABASE_URL is required');
+  if(requireDatabase)throw Error('DATABASE_URL is required');
   const {DatabaseSync}=require('node:sqlite');
   if(file!==':memory:')fs.mkdirSync(path.dirname(file),{recursive:true});
   const db=new DatabaseSync(file);
