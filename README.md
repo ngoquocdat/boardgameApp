@@ -49,3 +49,7 @@ npm test
 Host có thể cấp 1–20 pack cho từng player giữa các ván, kể cả khi còn chip. Mỗi pack bằng số chip khởi tạo phòng. Lịch sử ghi nhận từng lần cấp, blind, hành động, chia pot và đóng phiên. P/L cuối phiên = stack − tổng chip được cấp. Khi đang cược, báo cáo tạm tính gồm chip nằm trong pot; kết quả chính thức sau khi chia pot. Host chọn Kết thúc phiên để khóa cược/cấp pack. Tất cả player có thể xuất lịch sử JSON của phòng sau khi xác thực. Không có thanh toán hoặc tiền thật.
 
 Database: `game_sessions` chứa snapshot trạng thái; `game_events` chứa sự kiện append-only theo phòng. Mỗi thay đổi được commit cùng transaction. Local DB mặc định `data/poker.sqlite`; cấu hình `SQLITE_PATH` nếu cần. Không commit DB hoặc DATABASE_URL.
+
+## Chia sẻ báo cáo kết quả (v1.2)
+
+Sau khi host kết thúc phiên, mọi player có thể xem báo cáo chính thức đã kiểm tra tổng chip và P/L. Dùng nút Chia sẻ (Zalo…) trên điện thoại nếu thiết bị hỗ trợ Web Share, chọn Zalo và nhóm cần gửi; hoặc Copy kết quả và dán thủ công. Có thể tải .txt và xuất lịch sử JSON. Không tự gửi tin nhắn vào nhóm, không lưu link mời nhóm trong repository. Báo cáo chỉ dùng chip ảo.
