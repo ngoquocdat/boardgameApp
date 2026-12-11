@@ -57,3 +57,7 @@ Sau khi host kết thúc phiên, mọi player có thể xem báo cáo chính th�
 ## Báo cáo Word (v1.3)
 
 Sau khi host chốt phiên, chọn **Tải DOCX** để tải báo cáo Word gồm mã phòng, thời điểm kết thúc, số ván, số pack, chip cấp, chip cuối và P/L của từng player, cùng tổng chip. Endpoint xác thực thành viên phòng và chỉ xuất phiên đã chốt, cân bằng chip. Đính kèm file vào Zalo thủ công.
+
+## Tự động mở ván và vị trí bàn (v1.4)
+
+Sau khi chia pot hoặc chỉ còn một người chưa Fold, server đếm 20 giây rồi mở ván tiếp theo nếu còn ít nhất hai player có chip. Host có thể tạm dừng, mở ngay, cấp pack (gia hạn countdown) hoặc kết thúc phiên. Dealer, SB và BB được đánh dấu trên bảng và từng player; xoay theo ghế đủ chip. Heads-up: Dealer đồng thời là SB. Lịch mở ván được lưu trong snapshot; server xử lý, không phụ thuộc việc host mở tab. Chỉ hỗ trợ một instance, chưa hỗ trợ dead-button tournament rules.
